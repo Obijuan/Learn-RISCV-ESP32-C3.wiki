@@ -156,4 +156,92 @@ Done
 obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ 
 ```
 
+Para ver la ejecución usamos el `monitor`:
+
+```
+idf.py monitor
+```
+
+Esto es lo que aparece:
+
+```
+obijuan@Hoth:~/Develop/Learn-RISCV-ESP32-C3/Test/hello_world$ idf.py monitor
+Executing action: monitor
+Serial port /dev/ttyUSB0
+Connecting....
+Detecting chip type... ESP32-C3
+Running idf_monitor in directory /home/obijuan/Develop/Learn-RISCV-ESP32-C3/Test/hello_world
+Executing "/home/obijuan/.espressif/python_env/idf5.1_py3.10_env/bin/python /home/obijuan/Bin/espc3/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --decode-panic backtrace /home/obijuan/Develop/Learn-RISCV-ESP32-C3/Test/hello_world/build/hello_world.elf -m '/home/obijuan/.espressif/python_env/idf5.1_py3.10_env/bin/python' '/home/obijuan/Bin/espc3/esp-idf/tools/idf.py'"...
+--- idf_monitor on /dev/ttyUSB0 115200 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x16c0
+load:0x403cc710,len:0x968
+load:0x403ce710,len:0x2e74
+entry 0x403cc710
+I (30) boot: ESP-IDF v5.1-dev-1840-gaad600c9ca 2nd stage bootloader
+I (30) boot: compile time Nov 17 2022 19:12:37
+I (31) boot: chip revision: v0.3
+I (35) boot.esp32c3: SPI Speed      : 80MHz
+I (40) boot.esp32c3: SPI Mode       : DIO
+I (44) boot.esp32c3: SPI Flash Size : 2MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (58) boot: ## Label            Usage          Type ST Offset   Length
+I (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (73) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00100000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=071e8h ( 29160) map
+I (105) esp_image: segment 1: paddr=00017210 vaddr=3fc8ac00 size=0157ch (  5500) load
+I (110) esp_image: segment 2: paddr=00018794 vaddr=40380000 size=07884h ( 30852) load
+I (123) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1358ch ( 79244) map
+I (138) esp_image: segment 4: paddr=000335b4 vaddr=40387884 size=03280h ( 12928) load
+I (144) boot: Loaded app from partition at offset 0x10000
+I (144) boot: Disabling RNG early entropy source...
+I (158) cpu_start: Pro cpu up.
+I (167) cpu_start: Pro cpu start user code
+I (167) cpu_start: cpu freq: 160000000 Hz
+I (167) cpu_start: Application information:
+I (170) cpu_start: Project name:     hello_world
+I (175) cpu_start: App version:      v5.1-dev-1840-gaad600c9ca
+I (182) cpu_start: Compile time:     Nov 17 2022 19:12:27
+I (188) cpu_start: ELF file SHA256:  50ff8dcfdcbcb42f...
+Warning: checksum mismatch between flashed and built applications. Checksum of built application is 8f564f66f76d5f40ffef7cc639e50064633245c267bd6277e92de7d1b6841cc6
+I (194) cpu_start: ESP-IDF:          v5.1-dev-1840-gaad600c9ca
+I (200) cpu_start: Min chip rev:     v0.3
+I (205) cpu_start: Max chip rev:     v0.99 
+I (210) cpu_start: Chip rev:         v0.3
+I (215) heap_init: Initializing. RAM available for dynamic allocation:
+I (222) heap_init: At 3FC8D010 len 0004F700 (317 KiB): DRAM
+I (228) heap_init: At 3FCDC710 len 00002950 (10 KiB): STACK/DRAM
+I (235) heap_init: At 50000020 len 00001FE0 (7 KiB): RTCRAM
+I (242) spi_flash: detected chip: generic
+I (246) spi_flash: flash io: dio
+W (249) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (263) cpu_start: Starting scheduler.
+Hello world!
+This is esp32c3 chip with 1 CPU core(s), WiFi/BLE, silicon revision v0.3, 2MB external flash
+Minimum free heap size: 328536 bytes
+Restarting in 10 seconds...
+Restarting in 9 seconds...
+Restarting in 8 seconds...
+Restarting in 7 seconds...
+```
+
+La salida del programa "hola mundo" es:
+
+```
+[...]
+Hello world!
+This is esp32c3 chip with 1 CPU core(s), WiFi/BLE, silicon revision v0.3, 2MB external flash
+Minimum free heap size: 328536 bytes
+```
+
+
+
 
