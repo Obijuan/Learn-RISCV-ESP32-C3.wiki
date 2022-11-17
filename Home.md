@@ -81,9 +81,79 @@ Ahora ya lo podemos compilar:
 obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ idf.py build
 ```
 
+Para flashear:
+
+El dispositivo que aparece al conectar la placa es el `/dev/ttyUSB0`. Primero nos aseguramos que pertenecemos al grupo `dialout`. Si no es así nos agregamos:
+
+```
 sudo adduser obijuan dialout
+```
 
+(Y será necesario cerrar la sesión y volver a entrar)
 
+Ahora flasheamos con este comando:
 
+```
+idf.py -p /dev/ttyUSB0 flash
+```
+
+Parece que por defecto detecta el puerto /dev/ttyUSB0
+
+En mi caso concreto, aparece esto:
+
+```
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ idf.py flash
+Executing action: flash
+Serial port /dev/ttyUSB0
+Connecting....
+Detecting chip type... ESP32-C3
+Running ninja in directory /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build
+Executing "ninja flash"...
+[1/5] cd /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build/esp-idf/esptool_py && /home/obijuan/.espressif/python_env/idf5.1_py3.10_env/bin/python /home/obijuan/Bin/espc3/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build/partition_table/partition-table.bin /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build/hello_world.bin
+hello_world.bin binary size 0x26860 bytes. Smallest app partition is 0x100000 bytes. 0xd97a0 bytes (85%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] cd /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build/bootloader/esp-idf/esptool_py && /home/obijuan/.espressif/python_env/idf5.1_py3.10_env/bin/python /home/obijuan/Bin/espc3/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build/bootloader/bootloader.bin
+Bootloader binary size 0x4ef0 bytes. 0x3110 bytes (38%) free.
+[2/3] cd /home/obijuan/Bin/espc3/esp-idf/components/esptool_py && /usr/bin/cmake -D IDF_PATH=/home/obijuan/Bin/espc3/esp-idf -D "SERIAL_TOOL=/home/obijuan/.espressif/python_env/idf5.1_py3.10_env/bin/python;;/home/obijuan/Bin/espc3/esp-idf/components/esptool_py/esptool/esptool.py;--chip;esp32c3" -D "SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args" -D WORKING_DIRECTORY=/home/obijuan/Bin/espc3/esp-idf/examples/get-started/hello_world/build -P /home/obijuan/Bin/espc3/esp-idf/components/esptool_py/run_serial_tool.cmake
+esptool esp32c3 -p /dev/ttyUSB0 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 2MB 0x0 bootloader/bootloader.bin 0x10000 hello_world.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.3
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-C3 (revision v0.3)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: f4:12:fa:17:8e:48
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00004fff...
+Flash will be erased from 0x00010000 to 0x00036fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Compressed 20208 bytes to 12399...
+Writing at 0x00000000... (100 %)
+Wrote 20208 bytes (12399 compressed) at 0x00000000 in 0.6 seconds (effective 264.3 kbit/s)...
+Hash of data verified.
+Compressed 157792 bytes to 85420...
+Writing at 0x00010000... (16 %)
+Writing at 0x00019d2d... (33 %)
+Writing at 0x00020756... (50 %)
+Writing at 0x00027726... (66 %)
+Writing at 0x0002dec3... (83 %)
+Writing at 0x00034fdc... (100 %)
+Wrote 157792 bytes (85420 compressed) at 0x00010000 in 2.9 seconds (effective 428.4 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.1 seconds (effective 423.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+Done
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ 
+```
 
 
