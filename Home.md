@@ -41,3 +41,49 @@ Estas son las dependencias a instalar en Ubuntu:
 sudo apt-get install git wget flex bison gperf python3 python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
 ```
 
+El software a instalar es el ESP-IDF: Está en este repositorio: https://github.com/espressif/esp-idf  
+
+```
+obijuan@Hoth:~/Bin/espc3$ git clone --recursive https://github.com/espressif/esp-idf.git
+```
+
+Para establecer el entorno para trabajar hay que ejecutar este comando:
+
+```
+. $HOME/Bin/espc3/esp-idf/export.sh
+```
+
+### Probando el hola mundo
+
+Para probar el `hola mundo` hacemos lo siguiente
+
+* Abrimos un terminal nuevo y ejecutamos:
+
+```
+. $HOME/Bin/espc3/esp-idf/export.sh
+```
+
+* Ahora nos vamos al directorio donde está el Hola mundo. Ya viene uno en el repositorio del esp-idf que hemos clonado:
+
+```
+obijuan@Hoth:~$ cd Bin/espc3/esp-idf/examples/get-started/hello_world/
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$
+```
+Configuramos el ejemplo para el `esp32c3`:
+
+```
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ idf.py set-target esp32c3
+```
+
+Ahora ya lo podemos compilar:
+
+```
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/hello_world$ idf.py build
+```
+
+sudo adduser obijuan dialout
+
+
+
+
+
