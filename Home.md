@@ -33,7 +33,7 @@ La página de Espressif con la documentación para empezar es esta:
 
 https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/index.html
 
-En el libro hacen la instalación manual, que es la que voy a seguir de momento. Pero aquí se encuentra información para usar VSCOD: https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md  
+En el libro hacen la instalación manual, que es la que voy a seguir de momento. Pero aquí se encuentra información para usar VSCOD:  https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md  
 
 Estas son las dependencias a instalar en Ubuntu:  
 
@@ -242,6 +242,10 @@ This is esp32c3 chip with 1 CPU core(s), WiFi/BLE, silicon revision v0.3, 2MB ex
 Minimum free heap size: 328536 bytes
 ```
 
+###  Espressif en el VSCODE
 
+Voy a probar a instalarlo en el VSCode... Sigo las instrucciones que están en este enlace:
+
+https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md  
 
 
