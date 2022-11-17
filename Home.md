@@ -13,6 +13,15 @@ Estos son algunos enlaces útiles:
 
 La placa que tengo es la `ESP32-C3-DevKitM-1` que lleva el chip `ESP32-C3-Min-1` de espressif
 
+Lo he conectado tal cual viene, sin tocar nada. Se enciende un led Rojo, y el led RGB está en color azul claro
 
+En el USB aparece el siguiente dispositivo:
+
+```
+$ lsusb
+[...]
+Bus 001 Device 008: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
+[...]
+```
 
 
