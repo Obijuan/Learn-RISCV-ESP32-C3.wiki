@@ -250,5 +250,7 @@ https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/
 
 Ya está instalado! Ha sido muy fácil....
 
+Ya he ejecutado el blink, y lo he flasheado...  Aunque de momento voy a seguir desde el terminal
+
 
 
