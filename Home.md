@@ -252,5 +252,132 @@ Ya está instalado! Ha sido muy fácil....
 
 Ya he ejecutado el blink, y lo he flasheado...  Aunque de momento voy a seguir desde el terminal
 
+### Capítulo 3: Instalando QEMU
+
+El repositorio del autor de libro es este: https://github.com/ve3wwg  
+Ahí tiene todos los ejemplos usados en el libro
+
+Lo he clonado aquí:  `~/Develop/risc-v`
+
+Instalamos QEMU con este comando:
+
+```
+sudo apt install qemu-system-misc
+```
+
+Ahora comprobamos que está disponible la versión para RISC-V:
+
+```
+$ qemu-system-riscv64 --version
+QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.5)
+Copyright (c) 2003-2021 Fabrice Bellard and the QEMU Project developers
+```
+
+Hay que bajar imágenes de fedora de esta url:  https://dl.fedoraproject.org/pub/alt/risc-v/repo/virt-builder-images/images/
+
+```
+obijuan@Hoth:~/Develop/risc-v$ wget https://dl.fedoraproject.org/pub/alt/risc-v/repo/virt-builder-images/images/Fedora-Minimal-Rawhide-20200108.n.0-fw_payload-uboot-qemu-virt-smode.elf
+
+obijuan@Hoth:~/Develop/risc-v$ wget Fedora-Minimal-Rawhide-20200108.n.0-fw_payload-uboot-qemu-virt-smode.elf.CHECKSUM
+
+obijuan@Hoth:~/Develop/risc-v$ wget https://dl.fedoraproject.org/pub/alt/risc-v/repo/virt-builder-images/images/Fedora-Minimal-Rawhide-20200108.n.0-sda.raw.xz
+```
+
+Ahora descomprimimos la imagen del disco:
+
+```
+obijuan@Hoth:~/Develop/risc-v$ unxz Fedora-Minimal-Rawhide-20200108.n.0-sda.raw.xz
+``` 
+
+Editamos el fichero `boot.sh` para que los nombres de los ficheros sean los mismos que los bajados.
+Y ahora ya se puede arrancar la máquina:
+
+```
+obijuan@Hoth:~/Develop/risc-v$ ./boot.sh
+
+OpenSBI v0.5 (Jan  7 2020 00:00:00)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 120 KB
+Runtime SBI Version    : 0.2
+
+PMP0: 0x0000000080000000-0x000000008001ffff (A)
+PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+
+
+U-Boot 2020.01 (Jan 07 2020 - 00:00:00 +0000)
+
+CPU:   rv64imafdcsu
+Model: riscv-virtio,qemu
+DRAM:  2 GiB
+In:    uart@10000000
+Out:   uart@10000000
+Err:   uart@10000000
+Net:   
+Warning: virtio-net#2 using MAC address from ROM
+eth0: virtio-net#2
+Hit any key to stop autoboot:  0 
+
+Device 0: QEMU VirtIO Block Device
+            Type: Hard Disk
+            Capacity: 3072.0 MB = 3.0 GB (6291456 x 512)
+... is now current device
+Scanning virtio 0:1...
+Found /extlinux/extlinux.conf
+Retrieving file: /extlinux/extlinux.conf
+580 bytes read in 1 ms (566.4 KiB/s)
+Ignoring unknown command: ui
+Ignoring malformed menu command:  autoboot
+Ignoring malformed menu command:  hidden
+Ignoring unknown command: totaltimeout
+[...]
+Fedora/RISC-V
+-------------
+Koji:               http://fedora.riscv.rocks/koji/
+SCM:                http://fedora.riscv.rocks:3000/
+Distribution rep.:  http://fedora.riscv.rocks/repos-dist/
+Koji internal rep.: http://fedora.riscv.rocks/repos/
+fedora-riscv login:
+```
+
+¡Se está ejecutando un Fedora en una máquina virtual de RISC-V!
+
+Tarda un poco en arrancar. Hay un punto en el que se queda como "colgado", pero sólo hay que esperar un poco
+
+El login lo hacemos con el usuario `riscv` y el password: `fedora_rocks!`. Entramos y nos sale el prompt:
+
+```
+[riscv@fedora-riscv ~]$ 
+[riscv@fedora-riscv ~]$ ls
+[riscv@fedora-riscv ~]$ pwd
+/home/riscv
+[riscv@fedora-riscv ~]$
+```
+
+Pero también se puede entrar por ssh!!!!:
+
+```
+obijuan@Hoth:~$ ssh -p 10000 riscv@localhost
+The authenticity of host '[localhost]:10000 ([127.0.0.1]:10000)' can't be established.
+ED25519 key fingerprint is SHA256:Mf/5Xm3C1QKxzlqqLCtrKKR5SvS7GyYKRyPFfF7bqQQ.
+This key is not known by any other names
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '[localhost]:10000' (ED25519) to the list of known hosts.
+riscv@localhost's password: 
+Last login: Thu Nov 17 16:07:58 2022
+[riscv@fedora-riscv ~]$
+```
 
 
