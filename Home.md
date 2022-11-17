@@ -248,4 +248,7 @@ Voy a probar a instalarlo en el VSCode... Sigo las instrucciones que están en e
 
 https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md  
 
+Ya está instalado! Ha sido muy fácil....
+
+
 
