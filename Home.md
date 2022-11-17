@@ -29,3 +29,15 @@ Bus 001 Device 008: ID 10c4:ea60 Silicon Labs CP210x UART Bridge
 
 Voy a seguir los pasos descritos en el capítulo 2 del libro para instalar las herramientas
 
+La página de Espressif con la documentación para empezar es esta:
+
+https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/get-started/index.html
+
+En el libro hacen la instalación manual, que es la que voy a seguir de momento. Pero aquí se encuentra información para usar VSCOD: https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md  
+
+Estas son las dependencias a instalar en Ubuntu:  
+
+```
+sudo apt-get install git wget flex bison gperf python3 python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
+```
+
