@@ -396,3 +396,23 @@ Administrator. It usually boils down to these three things:
 [root@fedora-riscv ~]#
 ```
 
+Ahora instalamos git (hay que clonar el repo del libro en Fedora)
+
+```
+[riscv@fedora-riscv repo]$ sudo dnf -y install git
+```
+
+y ahora ya lo podemos clonar:
+
+```
+[riscv@fedora-riscv repo]$ git clone https://github.com/ve3wwg/risc-v.git -b master ~/riscv/repo
+```
+
+Ahora ya podemos cerrar la sesión con este comando:
+
+```
+[riscv@fedora-riscv repo]$ sudo /sbin/shutdown -h now
+```
+
+Ya está todo listo para empezar!!!
+
