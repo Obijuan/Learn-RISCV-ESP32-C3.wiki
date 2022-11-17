@@ -380,4 +380,19 @@ Last login: Thu Nov 17 16:07:58 2022
 [riscv@fedora-riscv ~]$
 ```
 
+Cambiamos al usuario root:
+
+```
+[riscv@fedora-riscv ~]$ sudo -i
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+[sudo] password for riscv: 
+[root@fedora-riscv ~]#
+```
 
