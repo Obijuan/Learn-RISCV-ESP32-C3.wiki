@@ -416,3 +416,6 @@ Ahora ya podemos cerrar la sesión con este comando:
 
 Ya está todo listo para empezar!!!
 
+## Viernes, 18-Nov-2022
+
+Seguimos por el **capítulo 5** para probar los primeros ejemplos
