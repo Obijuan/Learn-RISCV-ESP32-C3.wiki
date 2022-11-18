@@ -419,3 +419,76 @@ Ya está todo listo para empezar!!!
 ## Viernes, 18-Nov-2022
 
 Seguimos por el **capítulo 5** para probar los primeros ejemplos
+
+* Primer ejemplo: función add3(). La probamos en el RV64 de Fedora/Linux
+
+Hay que seguir estos pasos:
+
+1. **Lanzar la máquina virtual**:
+
+```
+obijuan@Hoth:~/Develop/risc-v$ ./boot.sh
+[...]
+
+```
+
+2. **Entrar por SSH**
+
+```
+obijuan@Hoth:~$ ssh -p 10000 riscv@localhost
+riscv@localhost's password: 
+Last login: Thu Nov 17 16:10:43 2022 from 10.0.2.2
+[riscv@fedora-riscv ~]$
+```
+
+3. Entrar en el directorio con el ejemplo add3:
+
+```
+[riscv@fedora-riscv ~]$ cd riscv/repo/05/add3/qemu64/
+[riscv@fedora-riscv qemu64]$ ls
+add3.S  main.c
+[riscv@fedora-riscv qemu64]$
+```
+
+4. Compilar
+
+El comando que usamos para compilar es el siguiente:
+
+```
+[riscv@fedora-riscv qemu64]$ gcc -O0 -g main.c add3.S
+```
+
+Sin embargo, en la imagen NO VIENE EL GCC instalado!. Para instalarlo hay que ejecutar:
+
+```
+[riscv@fedora-riscv qemu64]$ sudo dnf -y install gcc
+[...]
+```
+
+Ahora ya podemos compilar:
+
+```
+[riscv@fedora-riscv qemu64]$ gcc -O0 -g main.c add3.S
+[riscv@fedora-riscv qemu64]$ ls
+add3.S  a.out  main.c
+[riscv@fedora-riscv qemu64]$
+```
+
+¡Se nos ha generado el ejecute **a.out**!
+
+Ahora ya lo ejecutamos directamente:
+
+```
+[riscv@fedora-riscv qemu64]$ ./a.out 
+r = 72
+[riscv@fedora-riscv qemu64]$
+```
+
+Finalizamos cerrando la máquina:
+
+```
+[riscv@fedora-riscv qemu64]$ sudo shutdown -h now
+```
+
+
+
