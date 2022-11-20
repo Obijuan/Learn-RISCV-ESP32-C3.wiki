@@ -621,3 +621,94 @@ obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-gcc -c -Wa,-a,-ad main/ad
 [...]
 ```
 
+También se puede hacer directamente llamando a `riscv32-esp-elf-as`
+
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-as -a main/add3.S 
+GAS LISTING main/add3.S 			page 1
+
+
+   1              		.global	add3
+   2              		.text
+   3 0000 3305B500 	add3:	add	a0,a0,a1	# a0 = a0 + a1
+   4 0004 3305C500 		add	a0,a0,a2	# a0 = a0 + a2
+   5 0008 67800000 		ret			# return value in a0
+
+GAS LISTING main/add3.S 			page 2
+
+
+DEFINED SYMBOLS
+         main/add3.S:3      .text:0000000000000000 add3
+
+NO UNDEFINED SYMBOLS
+
+```
+
+En este caso no se generan instrucciones comprimidas.
+
+Con la opción `-march=` establecemos la arquitectura. Así, por ejemplo, vamos a generar los listados para las arquitecturas `rv32i` y `rv32ic` (Si no se indica nada, se toma por defecto rv32i)  
+
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-as -c -march=rv32i -a main/add3.S -o add3.o
+GAS LISTING main/add3.S 			page 1
+
+
+   1              		.global	add3
+   2              		.text
+   3 0000 3305B500 	add3:	add	a0,a0,a1	# a0 = a0 + a1
+   4 0004 3305C500 		add	a0,a0,a2	# a0 = a0 + a2
+   5 0008 67800000 		ret			# return value in a0
+
+GAS LISTING main/add3.S 			page 2
+
+
+DEFINED SYMBOLS
+         main/add3.S:3      .text:0000000000000000 add3
+
+NO UNDEFINED SYMBOLS
+obijuan@Hoth:~/Develop/risc-v/05/add3$
+```
+
+Y este es con el comprimido:
+
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-as -c -march=rv32ic -a main/add3.S -o add3.o
+GAS LISTING main/add3.S 			page 1
+
+
+   1              		.global	add3
+   2              		.text
+   3 0000 2E95     	add3:	add	a0,a0,a1	# a0 = a0 + a1
+   4 0002 3295     		add	a0,a0,a2	# a0 = a0 + a2
+   5 0004 8280     		ret			# return value in a0
+
+GAS LISTING main/add3.S 			page 2
+
+
+DEFINED SYMBOLS
+         main/add3.S:3      .text:0000000000000000 add3
+
+NO UNDEFINED SYMBOLS
+obijuan@Hoth:~/Develop/risc-v/05/add3$
+```
+### Add3 en ESP32-C3: Código máquina
+
+Si tenemos el archivo add3.S, lo queremos ensamblar, obtejer el fichero objeto add3.o y luego desensamblarlo para ver su código máquina, hacemos lo siguiente:
+
+```bash
+#-- Ensamblar
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-as -march=rv32i  main/add3.S -o add3.o
+#-- Ver código máquina
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-objdump -d add3.o 
+
+add3.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <add3>:
+   0:	00b50533          	add	a0,a0,a1
+   4:	00c50533          	add	a0,a0,a2
+   8:	00008067          	ret
+obijuan@Hoth:~/Develop/risc-v/05/add3$
+```
