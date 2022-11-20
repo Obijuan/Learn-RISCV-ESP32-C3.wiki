@@ -877,3 +877,41 @@ void app_main(void)
 }
 
 ```
+
+El mapa de periféricos se encuentra en la página 87 del manual técnico. Ahí se puede ver que las direcciones de los GIPIOs están en `0x6000_4000 - 0x6000_4FFF`
+
+El registro GPIO_OUT_REG (offset 0x0004) es el que se usa para escribir en los pines. Su valor se saca por los pines
+
+Este programa en C hace un Blink sin usar las bibliotecas, sólo accediendo directamente a los puertos
+
+```c
+#include <stdio.h>
+
+static uint8_t s_led_state = 0;
+
+/*--- Peripheral declaration */
+//-- Registro de salida de las GPIO. Su valor se escribe en los pines
+#define GPIO_OUT_REG    0x60004004 
+#define GPIO_ENABLE_REG 0x60004020
+
+
+void app_main(void)
+{
+    /* Set the GPIO as a push/pull output */
+    *(uint32_t *)GPIO_ENABLE_REG = 0x4;
+
+    while (1) {
+        *(uint32_t *)GPIO_OUT_REG = s_led_state << 2;  //0x4;
+        
+        /* Toggle the LED state */
+        s_led_state = !s_led_state;
+
+        //-- Wait some time
+        volatile int temp = 0;
+        for(int i = 0; i<0x008FFFFF; i++) {
+            temp = temp * 6;
+        }
+    }
+}
+```
+
