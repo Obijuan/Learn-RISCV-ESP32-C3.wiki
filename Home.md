@@ -712,3 +712,9 @@ Disassembly of section .text:
    8:	00008067          	ret
 obijuan@Hoth:~/Develop/risc-v/05/add3$
 ```
+### Jugando con el Blink
+
+Antes de seguir con el libro, voy a hacer más pruebas con el Blink. El objeto es llegar, en algún momento, en tener el mínimo código posible en asm que se pueda flashear en el esp32-c3. Pero para ello hay que aprener antes muchas cosas
+
+Lo primero es ser capaces de encender un LED...
+
