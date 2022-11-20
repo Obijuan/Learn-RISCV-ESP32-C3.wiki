@@ -941,6 +941,4 @@ El problema es que se compila y enlaza con las librerias... y se generan muchas 
 En este enlace hay un ejemplo de bare metal: https://github.com/bigmagic123/esp32c3_bare_metal  
 Tengo que estudiarlo y evaluarlo
 
-Aquí hay otro enlace a estudiar:  https://github.com/cpq/mdk. Es
-
-te enlace parece más interesante... seguramente es por el que empezaré, una vez terminado el libro
+Aquí hay otro enlace a estudiar:  https://github.com/cpq/mdk. Este enlace parece más interesante... seguramente es por el que empezaré, una vez terminado el libro
