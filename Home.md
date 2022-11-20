@@ -718,3 +718,111 @@ Antes de seguir con el libro, voy a hacer más pruebas con el Blink. El objeto e
 
 Lo primero es ser capaces de encender un LED...
 
+Para poner en marcha el blink desde cero hacemos los siguiente:
+
+1. Abrimos un terminal y damos acceso a las toolchains
+
+```
+. $HOME/Bin/espc3/esp-idf/export.sh
+```
+
+2. Entramos en el directorio del blink:
+
+```
+obijuan@Hoth:~$ cd Bin/espc3/esp-idf/examples/get-started/blink/
+```
+
+3. Borramos el directorio build, para eliminar todo rastro de una ejecución anterior
+
+```
+rm -r build/
+```
+
+4. Configuramos para el ESP32-C3
+
+```
+ obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/blink$ idf.py set-target esp32c3
+```
+
+5. Compilamos el blink
+
+```
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/blink$ idf.py build
+```
+
+6. Flasheamos el blink
+
+```
+ obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/blink$ idf.py flash
+```
+
+7. Monitorear: Si abrimos el **gtkterm** a 115200 baudios veremos esto:
+
+Esto es lo que sale al apretar el reset:
+
+```
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x16c0
+load:0x403cc710,len:0x968
+load:0x403ce710,len:0x2e74
+entry 0x403cc710
+I (30) boot: ESP-IDF v5.1-dev-1840-gaad600c9ca 2nd stage bootloader
+I (30) boot: compile time Nov 20 2022 14:05:39
+I (31) boot: chip revision: v0.3
+I (35) boot.esp32c3: SPI Speed      : 80MHz
+I (40) boot.esp32c3: SPI Mode       : DIO
+I (44) boot.esp32c3: SPI Flash Size : 2MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (58) boot: ## Label            Usage          Type ST Offset   Length
+I (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (73) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00100000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=08508h ( 34056) map
+I (106) esp_image: segment 1: paddr=00018530 vaddr=3fc8ba00 size=015f4h (  5620) load
+I (110) esp_image: segment 2: paddr=00019b2c vaddr=40380000 size=064ech ( 25836) load
+I (122) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1680ch ( 92172) map
+I (140) esp_image: segment 4: paddr=00036834 vaddr=403864ec size=05410h ( 21520) load
+I (148) boot: Loaded app from partition at offset 0x10000
+I (148) boot: Disabling RNG early entropy source...
+I (160) cpu_start: Pro cpu up.
+I (169) cpu_start: Pro cpu start user code
+I (169) cpu_start: cpu freq: 160000000 Hz
+I (169) cpu_start: Application information:
+I (172) cpu_start: Project name:     blink
+I (177) cpu_start: App version:      v5.1-dev-1840-gaad600c9ca
+I (183) cpu_start: Compile time:     Nov 20 2022 14:05:31
+I (189) cpu_start: ELF file SHA256:  0f28449b3bd42a23...
+I (195) cpu_start: ESP-IDF:          v5.1-dev-1840-gaad600c9ca
+I (202) cpu_start: Min chip rev:     v0.3
+I (206) cpu_start: Max chip rev:     v0.99 
+I (211) cpu_start: Chip rev:         v0.3
+I (216) heap_init: Initializing. RAM available for dynamic allocation:
+I (223) heap_init: At 3FC8DEA0 len 0004E870 (314 KiB): DRAM
+I (229) heap_init: At 3FCDC710 len 00002950 (10 KiB): STACK/DRAM
+I (236) heap_init: At 50000020 len 00001FE0 (7 KiB): RTCRAM
+I (243) spi_flash: detected chip: generic
+I (247) spi_flash: flash io: dio
+W (251) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (264) cpu_start: Starting scheduler.
+I (269) example: Example configured to blink addressable LED!
+I (269) gpio: GPIO[8]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (279) example: Turning the LED OFF!
+I (1279) example: Turning the LED ON!
+```
+
+Luego en la consola veremos todo el rato esto:
+
+```
+I (2279) example: Turning the LED OFF!
+I (3279) example: Turning the LED ON!
+I (4279) example: Turning the LED OFF!
+I (5279) example: Turning the LED ON!
+[...]
+```
+
