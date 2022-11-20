@@ -915,3 +915,26 @@ void app_main(void)
 }
 ```
 
+Este es el ejemplo mínimo en ensamblador
+
+
+```asm
+   .global app_main
+	.text
+
+app_main:
+    # -- Configurar GPIO2 de salida
+	li a0, 0x60004004 //-- GPIO_ENABLE_REG
+	li a1, 0x04
+	sw a1, 0(a0)
+
+	#-- Encender el LED
+	li a0, 0x60004020 //-- GPIO_OUT_REG
+	li a1, 0x04
+	sw a1, 0(a0)
+stop:
+	j stop
+```
+
+El problema es que se compila y enlaza con las librerias... y se generan muchas cosas. Tengo que ver cómo generar un ejecutable sólo con el código asm mínimo (y nada más)
+
