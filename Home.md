@@ -826,3 +826,15 @@ I (5279) example: Turning the LED ON!
 [...]
 ```
 
+Ahora voy a modificar el programa principal, que está en c, para modificar la velocidad de parpadeo, a ver si todo va ok
+
+OK. En la línea 89 he cambiado una constante (que valía 1000, por 500):
+
+```
+vTaskDelay(500 / portTICK_PERIOD_MS);
+```
+
+Efectivamente ahora parpadea a mayor frecuencia. 
+
+Viendo el código fuente, el LED RBG que tiene instalado es uno de los direccionables, es decir, que NO es el típico led on/off... Voy a conectar en una protoboard un led normal, a otro gpio... a ver si consigo que luzca
+
