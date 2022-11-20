@@ -938,3 +938,7 @@ stop:
 
 El problema es que se compila y enlaza con las librerias... y se generan muchas cosas. Tengo que ver cómo generar un ejecutable sólo con el código asm mínimo (y nada más)
 
+En este enlace hay un ejemplo de bare metal: https://github.com/bigmagic123/esp32c3_bare_metal  
+Tengo que estudiarlo y evaluarlo
+
+
