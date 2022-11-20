@@ -838,3 +838,42 @@ Efectivamente ahora parpadea a mayor frecuencia.
 
 Viendo el código fuente, el LED RBG que tiene instalado es uno de los direccionables, es decir, que NO es el típico led on/off... Voy a conectar en una protoboard un led normal, a otro gpio... a ver si consigo que luzca
 
+El GPIO que voy a usar es el 2 (que se corresponde con el pin "2" de la ESP32, detras del pin "3v3")
+
+OK! Ya tengo el gpio2 parpadeando! Lo he cambiado primero con `idf.py menuconfig`. Esto lo que hace es que escribe la configuración en el fichero `sdkconfig.h` que se importa...
+
+Ahora voy a simplificar el código
+
+Esta es la versión "Hola mundo":
+
+```
+#include <stdio.h>
+#include "driver/gpio.h"
+
+#define BLINK_GPIO 2
+
+static uint8_t s_led_state = 0;
+
+void app_main(void)
+{
+    //-- Configure GPIO
+    gpio_reset_pin(BLINK_GPIO);
+
+    /* Set the GPIO as a push/pull output */
+    gpio_set_direction(BLINK_GPIO, GPIO_MODE_OUTPUT);
+
+    while (1) {
+        gpio_set_level(BLINK_GPIO, s_led_state);
+        
+        /* Toggle the LED state */
+        s_led_state = !s_led_state;
+
+        //-- Wait some time
+        volatile int temp = 0;
+        for(int i = 0; i<0x008FFFFF; i++) {
+            temp = temp * 6;
+        }
+    }
+}
+
+```
