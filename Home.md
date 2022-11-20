@@ -846,7 +846,7 @@ Ahora voy a simplificar el código
 
 Esta es la versión "Hola mundo":
 
-```
+```c
 #include <stdio.h>
 #include "driver/gpio.h"
 
