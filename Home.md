@@ -491,6 +491,95 @@ Finalizamos cerrando la máquina:
 ```
 [riscv@fedora-riscv qemu64]$ sudo shutdown -h now
 ```
+## Domingo, 20-Nov-2022
+
+### Funcion Add3(). ESP32-C3
+
+Para probar el ejemplo Add3() en el ESP32-C3 seguimos los siguientes pasos:
+
+1. Ir al directorio `~/Develop/risc-v/05/add3`  
+2. Exportar las variables para acceder al ESP-IDF:
+```
+. $HOME/Bin/espc3/esp-idf/export.sh
+```
+3. Como es la primera vez, lo configuramos para el ESP32-C3:
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ idf.py set-target esp32c3
+```
+4. Limpiar el proyecto (La primera vez no es necesario)
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ idf.py fullclean
+Executing action: fullclean
+Build directory '/home/obijuan/Develop/risc-v/05/add3/main/build' not found. Nothing to clean.
+Executing action: remove_managed_components
+Done
+``` 
+5. Construir el proyecto
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ idf.py build
+```
+6. Flashear el micro
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ idf.py -p /dev/ttyUSB0 flash
+```
+
+Si ahora abrimos un terminal serie a la velocidad de 115200 baudios, veremos esta salida (Por ejemplo en el gtkterm)  
+
+```
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x1 (POWERON),boot:0xc (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x16c0
+load:0x403cc710,len:0x968
+load:0x403ce710,len:0x2e74
+entry 0x403cc710
+I (30) boot: ESP-IDF v5.1-dev-1840-gaad600c9ca 2nd stage bootloader
+I (30) boot: compile time Nov 20 2022 12:48:02
+I (31) boot: chip revision: v0.3
+I (35) boot.esp32c3: SPI Speed      : 80MHz
+I (40) boot.esp32c3: SPI Mode       : DIO
+I (44) boot.esp32c3: SPI Flash Size : 2MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (58) boot: ## Label            Usage          Type ST Offset   Length
+I (65) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (73) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (80) boot:  2 factory          factory app      00 00 00010000 00100000
+I (88) boot: End of partition table
+I (92) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=070f0h ( 28912) map
+I (105) esp_image: segment 1: paddr=00017118 vaddr=3fc8ac00 size=0157ch (  5500) load
+I (110) esp_image: segment 2: paddr=0001869c vaddr=40380000 size=0797ch ( 31100) load
+I (123) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=13308h ( 78600) map
+I (138) esp_image: segment 4: paddr=00033330 vaddr=4038797c size=0317ch ( 12668) load
+I (144) boot: Loaded app from partition at offset 0x10000
+I (144) boot: Disabling RNG early entropy source...
+I (158) cpu_start: Pro cpu up.
+I (167) cpu_start: Pro cpu start user code
+I (167) cpu_start: cpu freq: 160000000 Hz
+I (167) cpu_start: Application information:
+I (170) cpu_start: Project name:     add3
+I (174) cpu_start: App version:      160f3e6-dirty
+I (180) cpu_start: Compile time:     Nov 20 2022 12:47:54
+I (186) cpu_start: ELF file SHA256:  2cc83eb6d24d4ad9...
+I (192) cpu_start: ESP-IDF:          v5.1-dev-1840-gaad600c9ca
+I (199) cpu_start: Min chip rev:     v0.3
+I (203) cpu_start: Max chip rev:     v0.99 
+I (208) cpu_start: Chip rev:         v0.3
+I (213) heap_init: Initializing. RAM available for dynamic allocation:
+I (220) heap_init: At 3FC8D010 len 0004F700 (317 KiB): DRAM
+I (226) heap_init: At 3FCDC710 len 00002950 (10 KiB): STACK/DRAM
+I (233) heap_init: At 50000020 len 00001FE0 (7 KiB): RTCRAM
+I (240) spi_flash: detected chip: generic
+I (244) spi_flash: flash io: dio
+W (248) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (261) cpu_start: Starting scheduler.
+r = 72
+```
+(Es necesario que el DTR esté activado)  
+
+Justo al final vemos que aparece el mensaje `r=72`, que es justamente lo que hace el programa cargado
 
 
 
