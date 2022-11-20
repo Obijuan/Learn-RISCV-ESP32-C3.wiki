@@ -581,5 +581,43 @@ r = 72
 
 Justo al final vemos que aparece el mensaje `r=72`, que es justamente lo que hace el programa cargado
 
+El mismo resultado se puede lograr con:
 
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ idf.py monitor
+```
+
+El listado en asm lo podemos ver con el siguiente comando:
+
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ ../../listesp main/add3.S
+GAS LISTING /tmp/cckb4e9o.s 			page 1
+
+
+   1              	# 0 "main/add3.S"
+   2              	# 0 "<built-in>"
+   3              	# 0 "<command-line>"
+   4              	# 1 "main/add3.S"
+   1              		.global	add3
+   2              		.text
+   3 0000 2E95     	add3:	add	a0,a0,a1	# a0 = a0 + a1
+   4 0002 3295     		add	a0,a0,a2	# a0 = a0 + a2
+   5 0004 8280     		ret			# return value in a0
+
+GAS LISTING /tmp/cckb4e9o.s 			page 2
+
+
+DEFINED SYMBOLS
+         main/add3.S:3      .text:0000000000000000 add3
+
+NO UNDEFINED SYMBOLS
+obijuan@Hoth:~/Develop/risc-v/05/add3$
+```
+
+Sin embargo, yo prefiero hacerlo directamente invocando `riscv32-esp-elf-gcc`
+
+```
+obijuan@Hoth:~/Develop/risc-v/05/add3$ riscv32-esp-elf-gcc -c -Wa,-a,-ad main/add3.S
+[...]
+```
 
