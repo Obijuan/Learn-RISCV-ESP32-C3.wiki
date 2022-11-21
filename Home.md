@@ -1142,5 +1142,125 @@ Voy a intentar conseguir un ESP32-C3 (rev 3)
 
 ### Capítulo 7: Calling convention
 
+#### ESP32-C3: jal
 
+Compilamos y flasheamos el programa: 
+
+```
+obijuan@Hoth:~/Develop/risc-v/07/jal$ idf.py build
+[...]
+obijuan@Hoth:~/Develop/risc-v/07/jal$ idf.py flash
+```
+
+Al ejecutar el programa obtenemos esto:
+
+```
+callme() returned 3
+```
+
+Me resulta muy interesante la idea de hacer llamadas "internas", usanto registros temporales
+
+#### QEMU-RV64: jal
+
+Accedemos al directorio:
+
+```
+[riscv@fedora-riscv ~]$ cd riscv/repo/07/jal/qemu64/
+[riscv@fedora-riscv qemu64]$ ls
+jal.S  main.c
+[riscv@fedora-riscv qemu64]$
+``` 
+
+Compilamos y ejecutamos:
+
+```
+[riscv@fedora-riscv qemu64]$ gcc -O0 -g jal.S main.c
+[riscv@fedora-riscv qemu64]$ ./a.out 
+callme() returned 3
+[riscv@fedora-riscv qemu64]$
+```
+
+Vamos a probar el `gdb`... primero hay que instalarlo. Me ha dado un error (conflictos...) así que he probado con esto:
+
+```
+[riscv@fedora-riscv qemu64]$ sudo dnf -y --allowerasing install gdb
+[...]
+```
+
+y Comprobamos si está el gdb:
+
+```
+[riscv@fedora-riscv qemu64]$ gdb --version
+GNU gdb (GDB)  12.1-5.0.riscv64.fc33
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+[riscv@fedora-riscv qemu64]$
+```
+
+Ahora ya podmeos depurar:
+
+```
+[riscv@fedora-riscv qemu64]$ gdb a.out
+GNU gdb (GDB)  12.1-5.0.riscv64.fc33
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "riscv64-redhat-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from a.out...
+(gdb) list
+1	#include <stdio.h>
+2	
+3	extern int callme();
+4	
+5	int
+6	main(int argc,char **argv) {
+7	
+8		printf("callme() returned %d\n",callme());
+9		return 0;
+10	}
+(gdb) 
+```
+
+Ponemos un breakpoint en la función `callme()` y ejecutamos el ejemplo:
+
+```
+(gdb) b callme
+Breakpoint 1 at 0x110d4: file jal.S, line 4.
+(gdb) r
+Starting program: /home/riscv/riscv/repo/07/jal/qemu64/a.out 
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/lp64d/libthread_db.so.1".
+
+Breakpoint 1, callme () at jal.S:4
+4	callme:	li	a0,1		# a0 = 1
+(gdb)
+```
+
+Para ejecutar un paso usamos el comando `s`:
+
+```
+(gdb) s
+5		call	t0,intern	# Call internal
+(gdb)
+```
+
+Para ver el contenido de a0 usamos `info reg a0`
+
+```
+(gdb) info reg a0
+a0             0x1	1
+(gdb)
+```
 
