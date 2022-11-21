@@ -942,3 +942,80 @@ En este enlace hay un ejemplo de bare metal: https://github.com/bigmagic123/esp3
 Tengo que estudiarlo y evaluarlo
 
 Aquí hay otro enlace a estudiar:  https://github.com/cpq/mdk. Este enlace parece más interesante... seguramente es por el que empezaré, una vez terminado el libro
+
+## Lunes, 21-Nov-2022
+
+### Capítulo 6: Load and Store Memory
+
+#### ESP32-C3: Load.S
+
+Probamos el ejemplo 6 en el ESP32-C3. 
+
+1. Abrimos terminal y exportamos:
+
+```
+. $HOME/Bin/espc3/esp-idf/export.sh
+```
+2. Compilamos y ejecutamos
+
+En el terminal vemos esto:
+
+```
+loadb() = 00000001
+loadh() = FFFFF509
+loadw() = 0708090A
+loadd() = 00CCBBAA99887766
+```
+
+Lo interesante de este ejemplo es que se usan pseudo-instrucciones de `load`
+
+```asm
+	.global	loadb,loadh,loadw,loadd
+
+	.text
+loadb:	lb	a0,byte		# Load a byte
+	ret
+loadh:	lh	a0,hword	# Load half word
+	ret
+loadw:	lw	a0,word		# Load a word
+	ret
+loadd:	lw	a0,dword	# Load lower word of dword
+	lw	a1,dword+4	# Load upper word of dword
+	ret			# return value in a0
+
+	.data
+byte:	.byte	1
+hword:	.half	0xF509
+word:	.word	0x0708090A
+dword:	.dword	0xCCBBAA99887766
+```
+
+La primera instrucción de carga es `lb a0, byte`, donde `byte` es una etiqueta.  Para ver las instruciones básicas reales, hacemos lo siguiente:
+
+```
+obijuan@Hoth:~/Develop/risc-v/06/loads$ riscv32-esp-elf-as  main/loads.S -o loads.o
+obijuan@Hoth:~/Develop/risc-v/06/loads$ riscv32-esp-elf-objdump -d loads.o
+```
+
+Las primeras líneas del programa desensamblado son estas:
+
+```asm
+Disassembly of section .text:
+
+00000000 <loadb>:
+   0:   00000517                auipc   a0,0x0
+   4:   00050503                lb      a0,0(a0) # 0 <loadb>
+   8:   00008067                ret
+[...]
+```
+
+Vemos que la pseudo-instrucción `lb a0,byte` se traduce por las instrucciones reales:  
+
+```asm
+auipc a0, 0x0
+lb a0, 0(a0)
+```
+
+La instrucción auipc almacena el valor PC + {imm, 12'd0}. Donde imm en este caso es 0. Entiendo que luego el enlazador cambiará ese offset para que apunte al valor correcto...
+
+
