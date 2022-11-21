@@ -1122,6 +1122,24 @@ y compilamos:
 [riscv@fedora-riscv qemu64]$
 ```
 
+### Depurando con JTAG-USB
+
+En el capítulo 15 hablan sobre cómo depurar con el ESP32-C3 con JTAG... sin embargo esto sólo se puede hacer con la revisión 3 del chip. La revisión que tengo yo es la 0.3... esto se puede ver al flashear:
+
+```
+$ idf.py flash
+[...]
+esptool.py v4.3
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-C3 (revision v0.3)
+Features: WiFi, BLE
+Crystal is 40MHz
+[...]
+```
+
+Voy a intentar conseguir un ESP32-C3 (rev 3)
+
 ### Capítulo 7: calling convention
 
 
