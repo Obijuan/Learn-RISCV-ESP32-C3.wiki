@@ -1022,5 +1022,107 @@ La instrucción auipc almacena el valor PC + {imm, 12'd0}. Donde imm en este cas
 
 Es el mismo ejemplo anterior, pero usando la directiva `.baligned` para indicar que se quiere que los datos estén alineados
 
+#### QEMU-RV64: Load.S
+
+Vamos a probarlo ahora en el rv64:
+
+1. **Lanzar la máquina virtual**:
+
+```
+obijuan@Hoth:~/Develop/risc-v$ ./boot.sh
+[...]
+
+```
+
+2. **Entrar por SSH**
+
+```
+obijuan@Hoth:~$ ssh -p 10000 riscv@localhost
+riscv@localhost's password: 
+Last login: Thu Nov 17 16:10:43 2022 from 10.0.2.2
+[riscv@fedora-riscv ~]$
+```
+
+3. Entrar en el directorio con el ejemplo loads:
+
+```
+[riscv@fedora-riscv ~]$ cd riscv/repo/06/loads/qemu64
+[riscv@fedora-riscv qemu64]$ ls
+loads.S  main.c
+[riscv@fedora-riscv qemu64]$
+```
+
+4. Compilar y ejecutar:
+
+```
+[riscv@fedora-riscv qemu64]$ gcc -O0 -g loads.S main.c
+[riscv@fedora-riscv qemu64]$ ./a.out 
+loadb() = 00000001
+loadh() = FFFFF509
+loadw() = 0708090A
+loadd() = 00CCBBAA99887766
+```
+
+#### ESP32-C3: celsius.S
+
+En este ejemplo se muestra lo que ocurre con la instrucción `lw t0, temp_f10`. Lo compilamos y lo analizamos con objdump: 
+
+```
+obijuan@Hoth:~/Develop/risc-v/06/celsius$ riscv32-esp-elf-as  main/celsius.S -o celsius.o
+obijuan@Hoth:~/Develop/risc-v/06/celsius$ riscv32-esp-elf-objdump -d celsius.o
+```
+
+Lo que se obtiene es lo siguiente:
+
+```
+Disassembly of section .text:
+
+00000000 <convtemp>:
+   0:   00000297                auipc   t0,0x0
+   4:   0002a283                lw      t0,0(t0) # 0 <convtemp>
+   8:   ec028293                addi    t0,t0,-320
+   c:   00a00313                li      t1,10
+  10:   026282b3                mul     t0,t0,t1
+  14:   01200313                li      t1,18
+  18:   0262c2b3                div     t0,t0,t1
+  1c:   00000337                lui     t1,0x0
+  20:   00532023                sw      t0,0(t1) # 0 <convtemp>
+  24:   00008067                ret
+```
+
+Vemos que el `lw` se ha traducido como:
+
+```asm
+aupc t0,0x0
+lw t0,0(t0
+```
+Sin embargo, el linker lo sustituye por las instrucciones correctas
+
+```
+420067b8 <convtemp>:
+420067b8:	8341a283          	lw	t0,-1996(gp) # 3fc8ac34 <temp_f10>
+```
+#### QEMU-RV64: celsius2.S
+
+Vamos al directorio
+
+```
+[riscv@fedora-riscv ~]$ cd riscv/repo/06/celsius2/qemu64/
+[riscv@fedora-riscv qemu64]$ ls
+celcius2.S  main.c
+[riscv@fedora-riscv qemu64]$
+```
+
+y compilamos:
+
+```
+[riscv@fedora-riscv qemu64]$ gcc -O0 -g celcius2.S main.c
+[riscv@fedora-riscv qemu64]$ ./a.out 
+40.0 F -> 4.4 C
+[riscv@fedora-riscv qemu64]$
+```
+
+### Capítulo 7: calling convention
+
 
 
