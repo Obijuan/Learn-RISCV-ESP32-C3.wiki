@@ -1018,4 +1018,9 @@ lb a0, 0(a0)
 
 La instrucción auipc almacena el valor PC + {imm, 12'd0}. Donde imm en este caso es 0. Entiendo que luego el enlazador cambiará ese offset para que apunte al valor correcto...
 
+#### ESP32-C3: aligned.S
+
+Es el mismo ejemplo anterior, pero usando la directiva `.baligned` para indicar que se quiere que los datos estén alineados
+
+
 
