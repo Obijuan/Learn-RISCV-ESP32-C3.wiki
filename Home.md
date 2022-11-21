@@ -1140,7 +1140,7 @@ Crystal is 40MHz
 
 Voy a intentar conseguir un ESP32-C3 (rev 3)
 
-### Capítulo 7: calling convention
+### Capítulo 7: Calling convention
 
 
 
