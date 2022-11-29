@@ -1435,7 +1435,7 @@ Parece que la cosa ha ido bien!!!
 
 Vamos a probar comandos. Uno es `list`:
 
-```
+```c
 (gdb) list
 8	#define GPIO_OUT_REG    0x60004004 
 9	#define GPIO_ENABLE_REG 0x60004020
@@ -1464,7 +1464,7 @@ Vamos a probar comandos. Uno es `list`:
 
 El comando `frame` nos indica donde estábamos:
 
-```
+```c
 (gdb) frame
 #0  app_main ()
     at /home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/main/blink_example_main.c:13
@@ -1488,7 +1488,7 @@ Backtrace stopped: frame did not save the PC
 
 Para avanzar en la depuracion ejecutamos `next`:
 
-```
+```c
 (gdb) next
 15	    *(uint32_t *)GPIO_ENABLE_REG = 0x4;
 (gdb)
