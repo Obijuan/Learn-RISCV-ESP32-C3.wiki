@@ -1283,3 +1283,215 @@ MAC: 58:cf:79:e2:c8:30
 Uploading stub...
 ```
 
+Voy a probar con la placa "dual", que tiene 2 USB. Uno marcado como "COM" y el otro com "USB"
+
+Esto es lo que me sale al conectarlo:
+
+```
+$ lsusb
+[...]
+Bus 001 Device 010: ID 1a86:7522 QinHeng Electronics USB Serial
+[...]
+$ sudo dmesg
+[...]
+[ 1616.055352] usb 1-5: New USB device found, idVendor=1a86, idProduct=7522, bcdDevice= 2.64
+[ 1616.055359] usb 1-5: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[ 1616.055362] usb 1-5: Product: USB Serial
+[ 1616.056677] ch341 1-5:1.0: ch341-uart converter detected
+[ 1616.057232] usb 1-5: ch341-uart converter now attached to ttyUSB0
+```
+
+Sale el dispositivo /dev/ttyUSB0... voy a intentar flashear... a ver qué pasa....
+
+El programa que tiene cargado ahora lo que hace es poner el LED rgb a rojo...
+
+Lo voy a flashear a ver que sale...
+
+```
+[...]
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-C3 (revision v0.4)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: dc:54:75:62:36:b8
+[...]
+```
+
+Me dice que la revisión es la 0.4.... es mayor que la que tengo... pero no sé si me pemitirá usar el JTAG.... Las buenas noticias son que al menos lo he podido flashear...
+
+Lo conecto por el otro USB al pc. Esto es lo que obtengo:
+
+```
+$ lsusb
+[...]
+us 001 Device 011: ID 303a:1001 Espressif USB JTAG/serial debug unit
+[...]
+$ sudo dmesg
+[...]
+[ 2065.756259] usb 1-5: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[ 2065.756263] usb 1-5: Product: USB JTAG/serial debug unit
+[ 2065.756267] usb 1-5: Manufacturer: Espressif
+[ 2065.756270] usb 1-5: SerialNumber: DC:54:75:62:36:B8
+[ 2065.788716] cdc_acm 1-5:1.0: ttyACM0: USB ACM device
+[ 2065.788792] usbcore: registered new interface driver cdc_acm
+[ 2065.788796] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[...]
+```
+
+Bueno... eso me da esperanzas!!!
+
+Esto pinta muy bien!!!! Me ha arrancado el OPENOCD y no da error!!!
+
+```
+$ openocd -f board/esp32c3-builtin.cfg
+Open On-Chip Debugger v0.11.0-esp32-20221026 (2022-10-26-14:47)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : only one transport option; autoselect 'jtag'
+Info : esp_usb_jtag: VID set to 0x303a and PID to 0x1001
+Info : esp_usb_jtag: capabilities descriptor set to 0x2000
+Warn : Transport "jtag" was already selected
+Info : Listening on port 6666 for tcl connections
+Info : Listening on port 4444 for telnet connections
+Info : esp_usb_jtag: serial (DC:54:75:62:36:B8)
+Info : esp_usb_jtag: Device found. Base speed 40000KHz, div range 1 to 255
+Info : clock speed 40000 kHz
+Info : JTAG tap: esp32c3.cpu tap/device found: 0x00005c25 (mfg: 0x612 (Espressif Systems), part: 0x0005, ver: 0x0)
+Info : datacount=2 progbufsize=16
+Info : Examined RISC-V core; found 1 harts
+Info :  hart 0: XLEN=32, misa=0x40101104
+Info : starting gdb server for esp32c3 on 3333
+Info : Listening on port 3333 for gdb connections
+```
+
+Ahora arranco el gdb:
+
+```
+obijuan@Hoth:~/Bin/espc3/esp-idf/examples/get-started/blink$ idf.py gdb
+Executing action: gdb
+GNU gdb (esp-gdb) 12.1_20221002
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "--host=x86_64-linux-gnu --target=riscv32-esp-elf".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+<https://www.gnu.org/software/gdb/bugs/>.
+Find the GDB manual and other documentation resources online at:
+    <http://www.gnu.org/software/gdb/documentation/>.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word".
+add symbol table from file "/home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/build/bootloader/bootloader.elf"
+0x40000000 in ?? ()
+add symbol table from file "/home/obijuan/.espressif/tools/esp-rom-elfs/20220823/esp32c3_rev3_rom.elf"
+JTAG tap: esp32c3.cpu tap/device found: 0x00005c25 (mfg: 0x612 (Espressif Systems), part: 0x0005, ver: 0x0)
+Reset cause (3) - (Software core reset)
+Warning: 'flushregs', an alias for the command 'maintenance flush register-cache', is deprecated.
+Use 'maintenance flush register-cache'.
+--Type <RET> for more, q to quit, c to continue without paging--
+Hardware assisted breakpoint 1 at 0x42006836: file /home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/main/blink_example_main.c, line 13.
+[New Thread 1070137292]
+[New Thread 1070139264]
+[New Thread 1070132784]
+[Switching to Thread 1070137292]
+
+Thread 2 "main" hit Temporary breakpoint 1, app_main () at /home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/main/blink_example_main.c:13
+13	{
+(gdb) 
+```
+
+En el terminal del OpenOCD aparece esto, a continuación de lo anterior:
+
+```
+Info : accepting 'gdb' connection on tcp/3333
+Memory protection is enabled. Reset target to disable it...
+Info : JTAG tap: esp32c3.cpu tap/device found: 0x00005c25 (mfg: 0x612 (Espressif Systems), part: 0x0005, ver: 0x0)
+Info : Reset cause (3) - (Software core reset)
+Warn : No symbols for FreeRTOS!
+Info : [esp32c3] Found 8 triggers
+Info : Flash mapping 0: 0x10020 -> 0x3c020020, 28 KB
+Info : Flash mapping 1: 0x20020 -> 0x42000020, 76 KB
+Info : Auto-detected flash bank 'esp32c3.flash' size 4096 KB
+Info : Using flash bank 'esp32c3.flash' size 4096 KB
+Info : Flash mapping 0: 0x10020 -> 0x3c020020, 28 KB
+Info : Flash mapping 1: 0x20020 -> 0x42000020, 76 KB
+Info : Using flash bank 'esp32c3.irom' size 80 KB
+Info : Flash mapping 0: 0x10020 -> 0x3c020020, 28 KB
+Info : Flash mapping 1: 0x20020 -> 0x42000020, 76 KB
+Info : Using flash bank 'esp32c3.drom' size 32 KB
+Warn : Prefer GDB command "target extended-remote :3333" instead of "target remote :3333"
+Info : Detected FreeRTOS version: (10.4.3)
+Info : JTAG tap: esp32c3.cpu tap/device found: 0x00005c25 (mfg: 0x612 (Espressif Systems), part: 0x0005, ver: 0x0)
+Info : Reset cause (3) - (Software core reset)
+
+```
+
+Parece que la cosa ha ido bien!!!
+
+Vamos a probar comandos. Uno es `list`:
+
+```
+(gdb) list
+8	#define GPIO_OUT_REG    0x60004004 
+9	#define GPIO_ENABLE_REG 0x60004020
+10	
+11	
+12	void app_main(void)
+13	{
+14	    /* Set the GPIO as a push/pull output */
+15	    *(uint32_t *)GPIO_ENABLE_REG = 0x4;
+16	
+17	    while (1) {
+(gdb)
+(gdb) 
+18	        *(uint32_t *)GPIO_OUT_REG = s_led_state << 2;  //0x4;
+19	        
+20	        /* Toggle the LED state */
+21	        s_led_state = !s_led_state;
+22	
+23	        //-- Wait some time
+24	        volatile int temp = 0;
+25	        for(int i = 0; i<0x008FFFFF; i++) {
+26	            temp = temp * 6;
+27	        }
+(gdb)
+```
+
+El comando `frame` nos indica donde estábamos:
+
+```
+(gdb) frame
+#0  app_main ()
+    at /home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/main/blink_example_main.c:13
+13	{
+(gdb)
+```
+
+El comando `backtrace` nos indica qué funciones se han llamado:
+
+```
+(gdb) backtrace
+#0  app_main ()
+    at /home/obijuan/Bin/espc3/esp-idf/examples/get-started/blink/main/blink_example_main.c:13
+#1  0x4201301e in main_task (args=<optimized out>)
+    at /home/obijuan/Bin/espc3/esp-idf/components/freertos/FreeRTOS-Kernel/portable/port_common.c:131
+#2  0x40386548 in prvTaskExitError ()
+    at /home/obijuan/Bin/espc3/esp-idf/components/freertos/FreeRTOS-Kernel/portable/riscv/port.c:132
+Backtrace stopped: frame did not save the PC
+(gdb)
+```
+
+Para avanzar en la depuracion ejecutamos `next`:
+
+```
+(gdb) next
+15	    *(uint32_t *)GPIO_ENABLE_REG = 0x4;
+(gdb)
+```
+
+Tengo que aprener a manejar el gdb... pero parece que funciona!!!!!! vaaaaamos!!!!
