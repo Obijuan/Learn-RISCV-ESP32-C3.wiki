@@ -1270,4 +1270,16 @@ Ya me han llegado placas nuevas, así que voy a comprobar si son la revisión 3 
 
 ### Depurando con JTAG-USB
 
+Vaya, la primera placa que pruebo y también es una revisión 0.3....
+
+```
+esptool.py v4.3
+Serial port /dev/ttyUSB0
+Connecting....
+Chip is ESP32-C3 (revision v0.3)
+Features: WiFi, BLE
+Crystal is 40MHz
+MAC: 58:cf:79:e2:c8:30
+Uploading stub...
+```
 
