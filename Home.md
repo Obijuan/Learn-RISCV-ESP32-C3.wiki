@@ -1264,3 +1264,10 @@ a0             0x1	1
 (gdb)
 ```
 
+## Martes, 29-Nov-2022
+
+Ya me han llegado placas nuevas, así que voy a comprobar si son la revisión 3 (o superior) y puedo poner en marcha la depuración con JTAG
+
+### Depurando con JTAG-USB
+
+
